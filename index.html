@@ -901,6 +901,33 @@ a.contact-card:hover{border-color:rgba(20,21,20,.3);box-shadow:0 14px 30px rgba(
   .footer-col ul{column-gap:14px}
   .hero-content{width:66%;max-width:66%}
  }
+
+ /* ---- Mobile hero: side-by-side, with compact buttons ----
+    Text stays on the left and the player on the right, as on desktop.
+    The buttons shrink to fit the text column — narrower, smaller type,
+    tighter padding, one-line labels — so nothing runs under the player,
+    and the trust line wraps inside the column instead of crossing it. */
+ @media(max-width:760px){
+  .hero{display:block;height:clamp(520px,calc(100svh - 260px),640px);min-height:520px;max-height:640px}
+  .hero-content{position:absolute;left:7%;right:auto;top:50%;transform:translateY(-50%);width:54%;max-width:54%;padding:0}
+  .hero .eyebrow{min-height:0}
+  .hero h1{font-size:clamp(34px,9.6vw,44px);margin:13px 0 12px}
+  .hero-content>p{font-size:11.5px;line-height:1.6;max-width:185px;min-height:0;margin-bottom:16px}
+  .hero-actions{flex-direction:column;align-items:flex-start;gap:8px;max-width:100%}
+  .hero-actions .button{flex:none;width:auto;min-width:0;min-height:42px;padding:0 13px;justify-content:center;text-align:center;white-space:nowrap;line-height:1;font-size:12px;letter-spacing:.7px}
+  .hero-content>.hero-trust{font-size:10px;gap:6px;max-width:100%;margin-top:13px}
+  .hero-image{position:absolute;top:6%;bottom:6%;left:auto;right:0;width:44%;height:88%;margin-top:0;background-position:right center}
+  .hero-word{top:50%;bottom:auto;left:35%;right:2%;width:auto;transform:translateY(-50%);text-align:right;font-size:clamp(30px,9vw,44px)}
+  .hero-bottom{position:absolute;left:7%;right:auto;bottom:18px;padding:0}
+ }
+ @media(max-width:380px){
+  .hero{min-height:500px;height:clamp(500px,calc(100svh - 270px),610px);max-height:610px}
+  .hero-content{width:55%;max-width:55%}
+  .hero h1{font-size:clamp(31px,9.4vw,36px)}
+  .hero-content>p{font-size:11px;max-width:175px}
+  .hero-actions .button{min-height:40px;padding:0 11px;font-size:11px;letter-spacing:.6px}
+  .hero-image{width:43%}
+ }
     </style>
   </head>
   <body>
